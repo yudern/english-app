@@ -1,0 +1,34 @@
+<!-- pages/wordlist/wordlist.wxml -->
+<view class="container">
+  <view class="search-box">
+    <input class="search-input" placeholder="搜索单词或释义" value="{{keyword}}" bindinput="onSearch" />
+  </view>
+
+  <view class="filter-row">
+    <view class="filter-tab {{filter==='all'?'active':''}}" data-filter="all" bindtap="setFilter">全部</view>
+    <view class="filter-tab {{filter==='learned'?'active':''}}" data-filter="learned" bindtap="setFilter">已学</view>
+    <view class="filter-tab {{filter==='new'?'active':''}}" data-filter="new" bindtap="setFilter">未学</view>
+  </view>
+
+  <view class="count-text text-muted">共 {{totalCount}} 个词<text wx:if="{{overflow}}">（仅显示前 200 个，用搜索缩小范围）</text></view>
+
+  <view wx:if="{{emptyCount > 0}}" class="clean-tip" bindtap="cleanEmpty">
+    发现 {{emptyCount}} 个无释义的词，点此清理
+  </view>
+
+  <view wx:if="{{filtered.length === 0}}" class="empty text-center text-muted">
+    没有符合条件的单词
+  </view>
+
+  <view wx:for="{{filtered}}" wx:key="id" class="word-item card">
+    <view class="flex-between">
+      <view class="wi-word">{{item.word}}</view>
+      <view class="wi-tag {{item.learned ? 'tag-learned' : 'tag-new'}}">
+        {{item.learned ? '已学' : '未学'}}
+      </view>
+    </view>
+    <view class="wi-phonetic text-muted" wx:if="{{item.phonetic}}">{{item.phonetic}}</view>
+    <view class="wi-meaning">{{item.meaning}}</view>
+    <view class="wi-example text-muted" wx:if="{{item.example}}">{{item.example}}</view>
+  </view>
+</view>

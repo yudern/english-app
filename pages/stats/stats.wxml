@@ -1,0 +1,43 @@
+<!-- pages/stats/stats.wxml -->
+<view class="container">
+  <view class="card progress-card">
+    <view class="section-title">学习进度</view>
+    <view class="big-progress">{{progress}}%</view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width:{{progress}}%"></view>
+    </view>
+    <view class="text-muted progress-sub">已学 {{learnedCount}} / {{totalCount}} 个词</view>
+  </view>
+
+  <view class="stat-grid">
+    <view class="card stat-box">
+      <view class="sb-num">{{streak}}</view>
+      <view class="sb-label text-muted">连续天数</view>
+    </view>
+    <view class="card stat-box">
+      <view class="sb-num">{{studied}}</view>
+      <view class="sb-label text-muted">累计学习</view>
+    </view>
+    <view class="card stat-box">
+      <view class="sb-num">{{reviewed}}</view>
+      <view class="sb-label text-muted">累计复习</view>
+    </view>
+    <view class="card stat-box">
+      <view class="sb-num">{{learnedCount}}</view>
+      <view class="sb-label text-muted">已掌握</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">各词库进度</view>
+    <view wx:for="{{sources}}" wx:key="source" class="source-item">
+      <view class="flex-between">
+        <view class="src-name">{{item.name}}</view>
+        <view class="text-muted">{{item.learned}} / {{item.total}}</view>
+      </view>
+      <view class="progress-bar mini">
+        <view class="progress-fill" style="width:{{item.total ? (item.learned/item.total)*100 : 0}}%"></view>
+      </view>
+    </view>
+  </view>
+</view>

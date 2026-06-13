@@ -1,0 +1,65 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <view class="hero card">
+    <view class="hero-title">今天也学点英语吧 📚</view>
+    <view class="hero-sub text-muted">坚持是一天，连续 {{streak}} 天</view>
+    <view class="stat-row">
+      <view class="stat-item">
+        <view class="stat-num">{{learnedCount}}</view>
+        <view class="stat-label text-muted">已学</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num">{{dueCount}}</view>
+        <view class="stat-label text-muted">待复习</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num">{{totalCount}}</view>
+        <view class="stat-label text-muted">总词数</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-card card" bindtap="goBanks">
+    <view class="action-left">
+      <view class="action-icon" style="background:#F0E8FF;">🗂️</view>
+      <view>
+        <view class="action-title">选择词库</view>
+        <view class="text-muted action-desc">当前：{{bankLabel}}</view>
+      </view>
+    </view>
+    <view class="action-arrow">›</view>
+  </view>
+
+  <view class="action-card card" bindtap="goStudy">
+    <view class="action-left">
+      <view class="action-icon" style="background:#E8EEFF;">📖</view>
+      <view>
+        <view class="action-title">学新词</view>
+        <view class="text-muted action-desc">还有 {{newCount}} 个新词待学</view>
+      </view>
+    </view>
+    <view class="action-arrow">›</view>
+  </view>
+
+  <view class="action-card card" bindtap="goReview">
+    <view class="action-left">
+      <view class="action-icon" style="background:#FFF0E8;">🔁</view>
+      <view>
+        <view class="action-title">复习</view>
+        <view class="text-muted action-desc">{{dueCount}} 个词该复习了</view>
+      </view>
+    </view>
+    <view class="action-arrow">›</view>
+  </view>
+
+  <view class="action-card card" bindtap="goImport">
+    <view class="action-left">
+      <view class="action-icon" style="background:#E8FFF0;">📥</view>
+      <view>
+        <view class="action-title">导入词汇</view>
+        <view class="text-muted action-desc">添加你自己的单词表</view>
+      </view>
+    </view>
+    <view class="action-arrow">›</view>
+  </view>
+</view>

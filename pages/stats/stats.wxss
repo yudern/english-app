@@ -1,0 +1,61 @@
+/* pages/stats/stats.wxss */
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+.progress-card {
+  text-align: center;
+}
+.big-progress {
+  font-size: 80rpx;
+  font-weight: 700;
+  color: #4A6FE3;
+  margin: 12rpx 0;
+}
+.progress-bar {
+  height: 16rpx;
+  background: #E4E8F2;
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin: 16rpx 0;
+}
+.progress-bar.mini {
+  height: 10rpx;
+  margin: 10rpx 0 0;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4A6FE3, #6A8BFF);
+}
+.progress-sub {
+  font-size: 26rpx;
+}
+.stat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+.stat-box {
+  width: 48%;
+  box-sizing: border-box;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+.sb-num {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #2A2E3A;
+}
+.sb-label {
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}
+.source-item {
+  margin-bottom: 24rpx;
+}
+.src-name {
+  font-size: 28rpx;
+  font-weight: 500;
+}

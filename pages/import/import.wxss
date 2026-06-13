@@ -1,0 +1,77 @@
+/* pages/import/import.wxss */
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+.mode-row {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+.mode-tab {
+  flex: 1;
+  margin: 0 8rpx;
+  text-align: center;
+  line-height: 64rpx;
+  background: #EDF1FC;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #8A90A0;
+}
+.mode-tab.active {
+  background: #4A6FE3;
+  color: #fff;
+}
+.format-hint {
+  font-size: 24rpx;
+  line-height: 1.6;
+  white-space: pre-line;
+  margin-bottom: 20rpx;
+}
+.import-area {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 240rpx;
+  background: #F4F6FB;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  font-size: 26rpx;
+}
+.btn-row {
+  display: flex;
+  margin-top: 24rpx;
+}
+.half-btn {
+  flex: 1;
+  margin: 0 8rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+}
+.source-tip {
+  font-size: 24rpx;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+.danger-card .section-title {
+  color: #F2705F;
+}
+.reset-btn {
+  color: #F2705F;
+  background: #FFECEC;
+  line-height: 80rpx;
+}
+
+
+.source-btns {
+  display: flex;
+  margin-top: 16rpx;
+}
+.src-btn {
+  flex: 1;
+  margin: 0 8rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+}
+
+.mode-row .mode-tab:first-child, .btn-row .half-btn:first-child, .source-btns .src-btn:first-child { margin-left: 0; }
+.mode-row .mode-tab:last-child, .btn-row .half-btn:last-child, .source-btns .src-btn:last-child { margin-right: 0; }

@@ -1,0 +1,52 @@
+<!-- pages/study/study.wxml -->
+<view class="container">
+
+  <block wx:if="{{!finished}}">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width:{{(index/total)*100}}%"></view>
+    </view>
+    <view class="progress-text text-muted">{{index}} / {{total}}</view>
+
+    <view class="word-card card" bindtap="flip">
+      <view class="word-main">{{current.word}}</view>
+      <view class="word-phonetic text-muted">{{current.phonetic}}</view>
+      <view class="speak-row">
+        <view class="speak-btn" catchtap="speakUS">🔊 美 US</view>
+        <view class="speak-btn" catchtap="speakUK">🔊 英 UK</view>
+      </view>
+
+      <block wx:if="{{showMeaning}}">
+        <view class="divider"></view>
+        <view class="word-meaning">{{current.meaning}}</view>
+        <view class="word-example" wx:if="{{current.example}}">
+          <view class="ex-en">{{current.example}}
+            <text class="ex-speak" catchtap="speakExample">🔊</text>
+          </view>
+          <view class="ex-cn text-muted">{{current.exampleCn}}</view>
+        </view>
+      </block>
+
+      <view wx:else class="tap-hint text-muted">点卡片看释义</view>
+    </view>
+
+    <block wx:if="{{showMeaning}}">
+      <view class="grade-row">
+        <button class="grade-btn again" data-grade="again" bindtap="grade">忘了</button>
+        <button class="grade-btn hard" data-grade="hard" bindtap="grade">困难</button>
+        <button class="grade-btn good" data-grade="good" bindtap="grade">认识</button>
+        <button class="grade-btn easy" data-grade="easy" bindtap="grade">简单</button>
+      </view>
+    </block>
+    <view wx:else class="text-center text-muted flip-tip">想想词义，点卡片揭晓答案</view>
+  </block>
+
+  <block wx:else>
+    <view class="done-card card text-center">
+      <view class="done-emoji">🎉</view>
+      <view class="done-title">本轮学习完成！</view>
+      <view class="text-muted">已学习 {{total}} 个新词</view>
+      <button class="btn-primary done-btn" bindtap="goHome">返回首页</button>
+    </view>
+  </block>
+
+</view>

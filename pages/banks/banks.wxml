@@ -1,0 +1,20 @@
+<!-- pages/banks/banks.wxml -->
+<view class="container">
+  <view class="tip text-muted">勾选要学习的词库，可多选；学新词和复习只在勾选的库里进行。</view>
+  <view class="all-hint card {{allMode ? 'all-active' : ''}}">
+    {{allMode ? '✓ 当前：未勾选 = 学习全部词库' : '已勾选指定词库'}}
+  </view>
+
+  <view wx:for="{{banks}}" wx:key="key"
+    class="bank-item card {{item.checked ? 'bank-active' : ''}}"
+    data-key="{{item.key}}" bindtap="toggle">
+    <view class="flex-between">
+      <view class="bank-name">{{item.name}}</view>
+      <view class="checkbox {{item.checked ? 'checked' : ''}}">{{item.checked ? '✓' : ''}}</view>
+    </view>
+    <view class="bank-progress text-muted">已学 {{item.learned}} / {{item.total}}</view>
+    <view class="progress-bar mini">
+      <view class="progress-fill" style="width:{{item.total ? (item.learned/item.total)*100 : 0}}%"></view>
+    </view>
+  </view>
+</view>

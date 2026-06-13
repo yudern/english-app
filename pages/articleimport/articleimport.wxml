@@ -1,0 +1,24 @@
+<!-- pages/articleimport/articleimport.wxml -->
+<view class="container">
+  <view class="card">
+    <view class="label">标题（可选）</view>
+    <input class="title-input" placeholder="给文章起个名字" value="{{title}}" bindinput="onTitle" />
+
+    <view class="label">英文正文</view>
+    <textarea class="area" placeholder="粘贴英文文章，会自动按句子拆分" value="{{content}}" bindinput="onContent"></textarea>
+
+    <view class="label">译文（可选）</view>
+    <textarea class="area small" placeholder="可不填。若填，建议每行对应一句英文" value="{{translation}}" bindinput="onTranslation"></textarea>
+
+    <view class="switch-row">
+      <view class="switch-text">没填译文时尝试自动翻译（受网络限制，长句常翻不出，翻不出也不影响点词查义）</view>
+      <switch checked="{{autoTranslate}}" bindchange="toggleAuto" color="#4A6FE3" />
+    </view>
+
+    <button class="btn-primary import-btn" bindtap="doImport">导入文章</button>
+  </view>
+
+  <view class="card tip-card">
+    <view class="text-muted tip">导入后，文章里的每个单词都可以点击查看释义和发音。释义优先用你的词库，词库没有的会尝试在线查询。</view>
+  </view>
+</view>

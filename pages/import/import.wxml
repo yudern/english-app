@@ -1,0 +1,39 @@
+<!-- pages/import/import.wxml -->
+<view class="container">
+  <view class="card">
+    <view class="section-title">选择格式</view>
+    <view class="mode-row">
+      <view class="mode-tab {{mode==='csv'?'active':''}}" data-mode="csv" bindtap="setMode">CSV</view>
+      <view class="mode-tab {{mode==='json'?'active':''}}" data-mode="json" bindtap="setMode">JSON</view>
+    </view>
+
+    <view class="format-hint text-muted" wx:if="{{mode==='csv'}}">每行一个词，用逗号分隔，顺序：
+单词,释义,音标,例句,例句翻译</view>
+    <view class="format-hint text-muted" wx:else>JSON 数组，每个对象包含 word, meaning, phonetic, example, exampleCn 字段</view>
+
+    <textarea class="import-area" placeholder="在这里粘贴你的单词数据，或用下方按钮选择文件 / 读取剪贴板" value="{{text}}" bindinput="onInput"></textarea>
+
+    <view class="source-btns">
+      <button class="btn-ghost src-btn" bindtap="chooseFile">📁 选择文件</button>
+      <button class="btn-ghost src-btn" bindtap="pasteFromClipboard">📋 读取剪贴板</button>
+    </view>
+
+    <view class="btn-row">
+      <button class="btn-ghost half-btn" bindtap="loadSample">填入示例</button>
+      <button class="btn-primary half-btn" bindtap="doImport">导入</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">公开数据来源</view>
+    <view class="text-muted source-tip">你可以从以下公开免费渠道找词汇表，导出为 CSV/JSON 然后粘贴导入：
+• ECDICT 开源英汉词典（GitHub）
+• 学校或机构整理的 CET4/CET6/雅思词表
+• 你自己的 Excel 单词表（另存为 CSV）</view>
+  </view>
+
+  <view class="card danger-card">
+    <view class="section-title">数据管理</view>
+    <button class="btn-ghost reset-btn" bindtap="confirmReset">重置所有数据</button>
+  </view>
+</view>

@@ -1,0 +1,35 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/banks/banks",
+    "pages/study/study",
+    "pages/review/review",
+    "pages/reading/reading",
+    "pages/articleimport/articleimport",
+    "pages/article/article",
+    "pages/wordlist/wordlist",
+    "pages/import/import",
+    "pages/stats/stats"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4A6FE3",
+    "navigationBarTitleText": "自学英语",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F4F6FB"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4A6FE3",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/reading/reading", "text": "阅读" },
+      { "pagePath": "pages/wordlist/wordlist", "text": "词库" },
+      { "pagePath": "pages/stats/stats", "text": "统计" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

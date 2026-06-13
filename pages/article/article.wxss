@@ -1,0 +1,30 @@
+/* pages/article/article.wxss */
+.art-title { font-size: 40rpx; font-weight: 700; }
+.art-level-tag {
+  display: inline-block; font-size: 22rpx; background: #EDF1FC; color: #4A6FE3;
+  padding: 4rpx 16rpx; border-radius: 16rpx; margin: 12rpx 0 24rpx;
+}
+.art-body { font-size: 32rpx; }
+.sentence { margin-bottom: 28rpx; }
+.sent-en { line-height: 1.7; }
+.token { }
+.token-clickable:active { background: #EDF1FC; border-radius: 4rpx; }
+.sent-speak { color: #4A6FE3; font-size: 30rpx; margin-left: 4rpx; }
+.sent-cn { font-size: 26rpx; margin-top: 8rpx; line-height: 1.5; }
+.hint { font-size: 24rpx; margin-top: 20rpx; text-align: center; }
+
+.popup-mask {
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+}
+.popup { width: 75%; text-align: center; margin: 0; }
+.popup-word { font-size: 44rpx; font-weight: 700; }
+.popup-phonetic { font-size: 26rpx; margin-top: 6rpx; }
+.popup-meaning { font-size: 30rpx; margin: 16rpx 0 28rpx; }
+.popup-btns { display: flex; }
+.popup-btn { margin: 0 6rpx; }
+.popup-btn:first-child { margin-left: 0; }
+.popup-btn:last-child { margin-right: 0; }
+.popup-btn { flex: 1; font-size: 24rpx; line-height: 72rpx; padding: 0; }

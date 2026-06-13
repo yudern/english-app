@@ -1,0 +1,26 @@
+<!-- pages/reading/reading.wxml -->
+<view class="container">
+  <view class="flex-between">
+    <view class="page-title">阅读</view>
+    <button class="btn-ghost add-btn" bindtap="goImport">+ 导入文章</button>
+  </view>
+  <view class="text-muted intro">点开文章，点击任意单词看释义和发音。</view>
+
+  <view wx:if="{{myArticles.length}}" class="section-label">我导入的</view>
+  <view wx:for="{{myArticles}}" wx:key="id" class="art-item card" data-id="{{item.id}}" bindtap="openArticle">
+    <view class="flex-between">
+      <view class="art-title">{{item.title}}</view>
+      <view class="del-btn" catchtap="deleteArticle" data-id="{{item.id}}">删除</view>
+    </view>
+    <view class="art-preview text-muted">{{item.preview}}</view>
+  </view>
+
+  <view class="section-label">分级短文</view>
+  <view wx:for="{{articles}}" wx:key="id" class="art-item card" data-id="{{item.id}}" bindtap="openArticle">
+    <view class="flex-between">
+      <view class="art-title">{{item.title}}</view>
+      <view class="art-level">{{item.level}}</view>
+    </view>
+    <view class="art-preview text-muted">{{item.preview}}</view>
+  </view>
+</view>
